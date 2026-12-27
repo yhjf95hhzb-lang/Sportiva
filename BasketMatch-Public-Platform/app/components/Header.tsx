@@ -1,0 +1,3 @@
+export default function Header() {
+  return <header className="nav"><a className="brand" href="/">BASKET<span>MATCH</span></a><nav><a href="/basketball">Basketball</a><a href="/padel">Padel</a><a href="/venues">Məkanlar</a></nav><a className="login" href="/login">Daxil ol</a></header>;
+}
