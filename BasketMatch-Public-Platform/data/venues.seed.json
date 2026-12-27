@@ -1,0 +1,172 @@
+[
+  {
+    "id": "bb-baku-sports-hall",
+    "sport": "basketball",
+    "name": "Baku Sports Hall",
+    "city": "Bakı",
+    "address": "26a Neftçilər prospekti, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/baku-sports-palace/",
+    "notes": "Indoor competition venue; basketball usage listed in public references."
+  },
+  {
+    "id": "bb-sarhadchi",
+    "sport": "basketball",
+    "name": "Sərhədçi İdman Mərkəzi",
+    "city": "Bakı",
+    "address": "Məhəmməd Hadi küçəsi, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Sports complex; verify current basketball court access."
+  },
+  {
+    "id": "bb-absheron",
+    "sport": "basketball",
+    "name": "Abşeron Olimpiya İdman Kompleksi",
+    "city": "Xırdalan / Abşeron",
+    "address": "Bakı-Quba-Rusiya yolu, 17-ci km",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Multipurpose complex; verify court booking."
+  },
+  {
+    "id": "bb-ganja",
+    "sport": "basketball",
+    "name": "Gəncə İdman Sarayı",
+    "city": "Gəncə",
+    "address": "R50, Gəncə",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Multipurpose indoor arena; verify basketball access."
+  },
+  {
+    "id": "bb-goychay",
+    "sport": "basketball",
+    "name": "Göyçay Olimpiya İdman Kompleksi",
+    "city": "Göyçay",
+    "address": "Göyçay, Azərbaycan",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Public listing describes outdoor basketball infrastructure; verify."
+  },
+  {
+    "id": "bb-bibiheybat",
+    "sport": "basketball",
+    "name": "Bibiheybət Basketbol Meydançaları",
+    "city": "Bakı",
+    "address": "Bibiheybət yolu, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Outdoor public courts."
+  },
+  {
+    "id": "bb-central-park",
+    "sport": "basketball",
+    "name": "Mərkəzi Park basketbol meydançası",
+    "city": "Bakı",
+    "address": "Füzuli küçəsi, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Outdoor court listing; verify current condition."
+  },
+  {
+    "id": "bb-mustafayev",
+    "sport": "basketball",
+    "name": "Mustafayev Courts",
+    "city": "Bakı",
+    "address": "Əli Mustafayev küçəsi, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://www.courtsoftheworld.com/azerbaijan/baku/",
+    "notes": "Public court listing; exact access details need verification."
+  },
+  {
+    "id": "pd-ahmad",
+    "sport": "padel",
+    "name": "Padel Center Baku — Ahmad Rajabli",
+    "city": "Bakı",
+    "address": "Əhməd Rəcəbli küçəsi, ev 11/33, Bakı 1116",
+    "verification": "needs_admin_verification",
+    "source": "https://padellands.com/en/pistas-de-padel/otros-paises/azerbaijan/",
+    "notes": "7 courts reported by public directories; verify directly with club."
+  },
+  {
+    "id": "pd-whitestone",
+    "sport": "padel",
+    "name": "Padel Center Baku — Whitestone",
+    "city": "Bakı",
+    "address": "İzzət Həsənoğlu küçəsi 84, Whitestone Towers, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://padellands.com/en/pistas-de-padel/otros-paises/azerbaijan/",
+    "notes": "Court count differs by source; verify directly."
+  },
+  {
+    "id": "pd-77",
+    "sport": "padel",
+    "name": "Padel 77",
+    "city": "Bakı",
+    "address": "Babək prospekti 31, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://padellands.com/en/pistas-de-padel/otros-paises/azerbaijan/",
+    "notes": "3 courts reported by directory; verify directly."
+  },
+  {
+    "id": "pd-casa",
+    "sport": "padel",
+    "name": "Casa Padel Baku",
+    "city": "Bakı",
+    "address": "İbrahimpaşa Dadaşov küçəsi 157, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://rabbitmatch.pro/en/baku/padel",
+    "notes": "4 courts reported by current public directory; verify directly."
+  },
+  {
+    "id": "pd-sky",
+    "sport": "padel",
+    "name": "Sky Padel Baku",
+    "city": "Bakı",
+    "address": "Ələsgər Qayıbov küçəsi 12, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://padelworldmap.com/azerbaijan/",
+    "notes": "6 courts reported by public directories; verify directly."
+  },
+  {
+    "id": "pd-top",
+    "sport": "padel",
+    "name": "Top Padel Club Baku",
+    "city": "Bakı",
+    "address": "26a Neftçilər prospekti, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://padelworldmap.com/azerbaijan/",
+    "notes": "Outdoor courts reported; verify directly."
+  },
+  {
+    "id": "pd-point",
+    "sport": "padel",
+    "name": "Padel Point",
+    "city": "Bakı",
+    "address": "Səməd Vurğun küçəsi 77, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://padelworldmap.com/azerbaijan/",
+    "notes": "Public directory reports 3 courts; verify directly."
+  },
+  {
+    "id": "pd-aquatic",
+    "sport": "padel",
+    "name": "Aquatic Palace Padel",
+    "city": "Bakı",
+    "address": "Akademik küçəsi 15, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://padellands.com/en/pistas-de-padel/otros-paises/azerbaijan/",
+    "notes": "1 court reported by directory; verify current operation."
+  },
+  {
+    "id": "pd-seabreeze",
+    "sport": "padel",
+    "name": "Sea Breeze Resort Padel",
+    "city": "Nardaran",
+    "address": "Sea Breeze Resort, Nardaran, Bakı",
+    "verification": "needs_admin_verification",
+    "source": "https://rabbitmatch.pro/en/baku/padel",
+    "notes": "2 courts reported by public directory; verify directly."
+  }
+]
