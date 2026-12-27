@@ -1,3 +1,4 @@
+import AccountLink from "./components/AccountLink";
 import VenueGrid from "./components/VenueGrid";
 import { getVenues } from "../lib/venues";
 
@@ -8,7 +9,7 @@ export default async function Home() {
   const basketball = venues.filter((v)=>v.sport==="basketball");
   const padel = venues.filter((v)=>v.sport==="padel");
   return <main className="shell">
-    <header className="nav"><a className="brand" href="/">BASKET<span>MATCH</span></a><nav><a href="#basketball">Basketball</a><a href="#padel">Padel</a><a href="#how">Necə işləyir?</a></nav><a className="login" href="/login">Daxil ol</a></header>
+    <header className="nav"><a className="brand" href="/">BASKET<span>MATCH</span></a><nav><a href="#basketball">Basketball</a><a href="#padel">Padel</a><a href="#how">Necə işləyir?</a></nav><AccountLink /></header>
     <section className="hero"><div className="eyebrow">AZƏRBAYCANIN OYUN İCMA PLATFORMASI</div><h1>Oyuna yer tap.<br/><em>Komandanı qur.</em></h1><p>Basketbol və padel oyunları üçün oyunçu tap, elanlara qoşul və öz oyununı təşkil et.</p><div className="actions"><a className="primary" href="#basketball">Basketball-a keç</a><a className="secondary" href="#padel">Padel-ə keç</a></div><div className="stats"><div><b>2</b><small>İdman bölməsi</small></div><div><b>{basketball.length + padel.length}</b><small>İlkin məkan qeydi</small></div><div><b>AZ</b><small>Azərbaycan</small></div></div></section>
     <section id="basketball" className="sport"><div><div className="eyebrow">01 / COURT SPORTS</div><h2>Basketball</h2><p>Komanda axtar, oyunçu tap və basketbol elanları yarat.</p><a className="primary" href="/basketball">Basketball bölməsinə daxil ol →</a></div><div className="sportCard orange"><span>🏀</span><b>Find your<br/>next game.</b><small>Oyunlar · Komandalar · Arenalar</small></div></section>
     <section id="padel" className="sport reverse"><div><div className="eyebrow">02 / RACKET SPORTS</div><h2>Padel</h2><p>Padel partnyoru tap, səviyyənə uyğun oyunlara qoşul və öz matçını yarat.</p><a className="primary" href="/padel">Padel bölməsinə daxil ol →</a></div><div className="sportCard green"><span>🎾</span><b>Find your<br/>padel partner.</b><small>Matçlar · Oyunçular · Klublar</small></div></section>
