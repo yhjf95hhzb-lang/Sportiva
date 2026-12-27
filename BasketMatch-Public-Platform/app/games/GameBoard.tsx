@@ -45,6 +45,7 @@ export default function GameBoard() {
   const [day, setDay] = useState("");
   const [onlyMine, setOnlyMine] = useState(false);
   const [editing, setEditing] = useState("");
+  const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -101,6 +102,7 @@ export default function GameBoard() {
         await api("rpc/create_game", "POST", { p_sport: form.sport, p_venue: form.venue, p_starts: starts, p_level: form.level, p_spots: Number(form.spots), p_note: form.note.trim(), p_contact: form.contact.trim() });
       }
       reset(form.sport);
+      setOpen(false);
       setFilter("");
       setMessage(editing ? "Elan yeniləndi." : "Elan yerləşdirildi.");
     });
@@ -108,6 +110,7 @@ export default function GameBoard() {
 
   function edit(g: Game, contact: string) {
     setEditing(g.id);
+    setOpen(true);
     const local = new Date(new Date(g.starts_at).getTime() + 4 * 3600 * 1000).toISOString().slice(0, 16);
     setForm({ sport: g.sport, venue: g.venue_id, starts: local, level: g.level, spots: String(g.spots), note: g.note, contact });
     window.scrollTo({ top: 0 });
@@ -138,7 +141,10 @@ export default function GameBoard() {
     (!onlyMine || g.creator_id === user?.id || players.some((p) => p.game_id === g.id && p.user_id === user?.id)));
 
   return <>
-    {user ? <div className="account">
+    {user
+      ? <p><button type="button" className="primary" onClick={() => { if (open) reset(form.sport); setOpen(!open); }}>{open ? "Formanı bağla" : "+ Elan yarat"}</button></p>
+      : <p className="muted">Elan yaratmaq və qoşulmaq üçün <a className="textLink" href="/login">daxil olun</a>.</p>}
+    {open && user && <div className="account">
       <h3>{editing ? "Elanı redaktə et" : "Yeni elan"}</h3>
       <form onSubmit={save}>
         <select disabled={editing !== ""} value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value, venue: "" })}><option value="basketball">Basketball</option><option value="padel">Padel</option></select>
@@ -152,7 +158,7 @@ export default function GameBoard() {
         <button className="primary" disabled={busy}>{editing ? "Yadda saxla" : "Elan yerləşdir"}</button>
         {editing && <button type="button" onClick={() => reset(form.sport)}>Ləğv et</button>}
       </form>
-    </div> : <p className="muted">Elan yaratmaq və qoşulmaq üçün <a className="textLink" href="/login">daxil olun</a>.</p>}
+    </div>}
     <p role="alert" className="eyebrow">{message}</p>
     <h3>Açıq elanlar</h3>
     <div className="account filters">
