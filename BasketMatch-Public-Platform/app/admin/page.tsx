@@ -3,6 +3,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { SUPABASE_KEY, SUPABASE_URL, type Venue } from "../../lib/supabase";
 
+type Game = { id: string; creator_name: string; sport: string; starts_at: string; note: string };
+type Report = { game_id: string; reason: string };
+
 const EMPTY = { sport: "basketball", name: "", city: "", address: "" };
 
 async function call(path: string, token: string, init: RequestInit = {}) {
@@ -26,6 +29,8 @@ export default function Admin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [venues, setVenues] = useState<Venue[]>([]);
+  const [games, setGames] = useState<Game[]>([]);
+  const [reports, setReports] = useState<Report[]>([]);
   const [form, setForm] = useState(EMPTY);
   const [editing, setEditing] = useState("");
   const [message, setMessage] = useState("");
@@ -35,6 +40,8 @@ export default function Admin() {
     const admins = await call("/rest/v1/admins?select=user_id", t);
     if (!admins.length) throw new Error("Bu hesabın admin icazəsi yoxdur.");
     setVenues(await call("/rest/v1/venues?select=*&order=sport,created_at,id", t));
+    setGames(await call("/rest/v1/games?select=*&order=starts_at.desc&limit=100", t));
+    setReports(await call("/rest/v1/reports?select=game_id,reason", t));
     setToken(t);
   }
 
@@ -94,6 +101,17 @@ export default function Admin() {
     });
   }
 
+  async function removeGame(id: string) {
+    const rows = await call(`/rest/v1/games?id=eq.${id}`, token, { method: "DELETE" });
+    if (!rows.length) throw new Error("Elan silinmədi.");
+    await load(token);
+  }
+
+  async function clearReports(id: string) {
+    await call(`/rest/v1/reports?game_id=eq.${id}`, token, { method: "DELETE" });
+    await load(token);
+  }
+
   if (!token) return <main className="admin">
     <a className="brand" href="/">BASKET<span>MATCH</span></a>
     <h1>Admin girişi</h1>
@@ -119,6 +137,15 @@ export default function Admin() {
       {editing && <button type="button" onClick={() => { setEditing(""); setForm(EMPTY); }}>Ləğv et</button>}
     </form>
     <p role="alert">{message}</p>
+    <h2>Elanlar ({games.length}) · Şikayətlər ({reports.length})</h2>
+    {games.map((g) => {
+      const complaints = reports.filter((r) => r.game_id === g.id);
+      return <article key={g.id}>
+        <div><b>{g.creator_name} · {g.sport}</b><small>{new Date(g.starts_at).toLocaleString("az-AZ", { timeZone: "Asia/Baku" })} · {g.note}</small>{complaints.map((r, i) => <small key={i}>Şikayət: {r.reason}</small>)}</div>
+        {complaints.length > 0 && <button disabled={busy} onClick={() => run(() => clearReports(g.id))}>Şikayəti bağla</button>}
+        <button disabled={busy} onClick={() => { if (confirm("Elan silinsin?")) run(() => removeGame(g.id)); }}>Elanı sil</button>
+      </article>;
+    })}
     <h2>Məkanlar ({venues.length})</h2>
     {venues.map((v) => <article key={v.id}>
       <div><b>{v.name}</b><small>{v.sport} · {v.city} · {v.address} · {v.verification === "verified" ? "Təsdiqlənib" : "Təsdiq gözləyir"}</small></div>

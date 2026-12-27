@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { currentUser, saveSession, signIn, signOut, signUp, type User } from "../../lib/auth";
+import { currentUser, requestReset, saveSession, signIn, signOut, signUp, type User } from "../../lib/auth";
 
 export default function LoginForm() {
   const [user, setUser] = useState<User | null>(null);
@@ -21,7 +21,8 @@ export default function LoginForm() {
     if (access_token && refresh_token) saveSession({ access_token, refresh_token });
     if (hash.get("error")) setMessage("Təsdiq linki etibarsızdır və ya vaxtı keçib.");
     if (window.location.hash) history.replaceState(null, "", "/login");
-    if (access_token && refresh_token) window.location.reload();
+    if (access_token && refresh_token && hash.get("type") === "recovery") window.location.replace("/profile?reset=1");
+    else if (access_token && refresh_token) window.location.reload();
     else currentUser().then((u) => { setUser(u); setReady(true); });
   }, []);
 
@@ -47,23 +48,38 @@ export default function LoginForm() {
     setBusy(false);
   }
 
+  async function forgot() {
+    if (!email) return setMessage("Əvvəlcə e-poçtunuzu yazın.");
+    setBusy(true);
+    try {
+      await requestReset(email);
+      setMessage("Bu e-poçtla hesab varsa, bərpa linki göndərildi.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Xəta baş verdi.");
+    }
+    setBusy(false);
+  }
+
   if (!ready) return <p className="muted">Yüklənir…</p>;
 
   if (user) return <div className="account">
     <h2>Xoş gəldin{user.user_metadata?.name ? `, ${user.user_metadata.name}` : ""}!</h2>
     <p className="muted">{user.email}</p>
+    <p><a className="textLink" href="/profile">Profil</a> · <a className="textLink" href="/games">Elanlar</a></p>
     <button onClick={async () => { await signOut(); window.location.reload(); }}>Çıxış</button>
   </div>;
 
   return <div className="account">
     <h2>{register ? "Qeydiyyat" : "Daxil ol"}</h2>
     <form onSubmit={submit}>
+      {register && <small>Qeydiyyatdan keçməklə <a className="textLink" href="/privacy">məxfilik siyasəti</a> ilə tanış olduğunuzu təsdiqləyirsiniz.</small>}
       {register && <input placeholder="Adınız" autoComplete="name" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />}
       <input type="email" placeholder="E-poçt" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
       <input type="password" placeholder="Şifrə (ən azı 8 simvol)" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 8 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} />
       <button className="primary" disabled={busy}>{register ? "Qeydiyyatdan keç" : "Daxil ol"}</button>
     </form>
     <p role="alert">{message}</p>
+    {!register && <button type="button" disabled={busy} onClick={forgot}>Şifrəni unutdum</button>}{" "}
     <button onClick={() => { setRegister(!register); setMessage(""); }}>{register ? "Hesabım var, daxil ol" : "Hesab yarat"}</button>
   </div>;
 }

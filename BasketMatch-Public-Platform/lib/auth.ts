@@ -5,9 +5,9 @@ const STORE = "bm_session";
 export type Session = { access_token: string; refresh_token: string };
 export type User = { id: string; email: string; user_metadata?: { name?: string } };
 
-async function auth(path: string, body?: object, token?: string) {
+async function auth(path: string, body?: object, token?: string, method = body ? "POST" : "GET") {
   const res = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
-    method: body ? "POST" : "GET",
+    method,
     cache: "no-store",
     headers: {
       apikey: SUPABASE_KEY,
@@ -28,6 +28,8 @@ function explain(code: string, status: number) {
   if (code === "weak_password") return "Şifrə çox zəifdir. Daha uzun şifrə seçin.";
   if (code === "email_address_not_authorized") return "Təsdiq məktubu göndərilə bilmədi. Qeydiyyat hələ tam qurulmayıb.";
   if (status === 429) return "Çox sayda cəhd oldu. Bir az sonra yenidən yoxlayın.";
+  if (code === "same_password") return "Yeni şifrə köhnəsindən fərqli olmalıdır.";
+  if (code === "reauthentication_needed") return "Təhlükəsizlik üçün çıxış edib yenidən daxil olun.";
   return "Sorğu alınmadı. Yenidən cəhd edin.";
 }
 
@@ -81,4 +83,16 @@ export async function signOut() {
   const session = readSession();
   saveSession(null);
   if (session) await auth("logout?scope=local", {}, session.access_token).catch(() => {});
+}
+
+export async function requestReset(email: string) {
+  const redirect = encodeURIComponent(`${window.location.origin}/login`);
+  await auth(`recover?redirect_to=${redirect}`, { email });
+}
+
+export async function updateUser(changes: { password?: string; data?: { name: string } }) {
+  await currentUser();
+  const session = readSession();
+  if (!session) throw new Error("Əvvəlcə daxil olun.");
+  await auth("user", changes, session.access_token, "PUT");
 }
