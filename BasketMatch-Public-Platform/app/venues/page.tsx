@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import VenueGrid from "../components/VenueGrid";
+import { getVenues } from "../../lib/venues";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Bütün məkanlar — BasketMatch" };
 
-export default function Venues() {
+export default async function Venues() {
+  const venues = (await getVenues());
   return <main className="shell">
     <Header />
-    <section className="venues"><div className="eyebrow">VENUE DIRECTORY</div><h2>Bütün məkanlar</h2><p className="muted">Basketbol və padel məkanları. Siyahı ilkindir, getməzdən əvvəl məkanla dəqiqləşdirin.</p><VenueGrid  /></section>
+    <section className="venues"><div className="eyebrow">VENUE DIRECTORY</div><h2>Bütün məkanlar</h2><p className="muted">Basketbol və padel məkanları. Siyahı ilkindir, getməzdən əvvəl məkanla dəqiqləşdirin.</p><VenueGrid venues={venues} /></section>
   </main>;
 }
