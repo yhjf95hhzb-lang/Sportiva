@@ -3,7 +3,7 @@ import { SUPABASE_KEY, SUPABASE_URL } from "./supabase";
 const STORE = "bm_session";
 
 export type Session = { access_token: string; refresh_token: string };
-export type User = { email: string; user_metadata?: { name?: string } };
+export type User = { id: string; email: string; user_metadata?: { name?: string } };
 
 async function auth(path: string, body?: object, token?: string) {
   const res = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
