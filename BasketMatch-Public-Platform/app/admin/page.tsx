@@ -137,7 +137,7 @@ export default function Admin() {
     <button onClick={logout}>Çıxış</button>
     <h2>{editing ? "Məkanı redaktə et" : "Yeni məkan"}</h2>
     <form onSubmit={save}>
-      <select value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value })}><option value="basketball">Basketball</option><option value="padel">Padel</option></select>
+      <select value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value })}><option value="basketball">Basketbol</option><option value="padel">Padel</option></select>
       <input placeholder="Ad" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
       <input placeholder="Şəhər" required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
       <input placeholder="Ünvan" required value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />

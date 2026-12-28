@@ -3,7 +3,7 @@ export const LOCALES: Record<Lang, string> = { az: "az-AZ", en: "en-GB", ru: "ru
 
 // Açar Azərbaycan dilindəki mətndir: [ingiliscə, rusca]
 const DICT: Record<string, [string, string]> = {
-  "Basketball": ["Basketball", "Баскетбол"],
+  "Basketbol": ["Basketball", "Баскетбол"],
   "Padel": ["Padel", "Падел"],
   "Elanlar": ["Games", "Объявления"],
   "Məkanlar": ["Venues", "Площадки"],
@@ -18,13 +18,13 @@ const DICT: Record<string, [string, string]> = {
   "Komandanı qur.": ["Build your team.", "Собери команду."],
   "Basketbol və padel oyunları üçün oyunçu tap, elanlara qoşul və öz oyununı təşkil et.": ["Find players for basketball and padel, join games and organise your own.", "Находи игроков для баскетбола и падела, присоединяйся к играм и организуй свои."],
   "Oyun elanları": ["Game listings", "Объявления об играх"],
-  "Basketball-a keç": ["Go to Basketball", "К баскетболу"],
+  "Basketbol-a keç": ["Go to Basketball", "К баскетболу"],
   "Padel-ə keç": ["Go to Padel", "К паделу"],
   "İdman bölməsi": ["Sports", "Вида спорта"],
   "İlkin məkan qeydi": ["Listed venues", "Площадок в каталоге"],
   "Azərbaycan": ["Azerbaijan", "Азербайджан"],
   "Komanda axtar, oyunçu tap və basketbol elanları yarat.": ["Look for a team, find players and post basketball games.", "Ищи команду и игроков, создавай объявления о баскетболе."],
-  "Basketball bölməsinə daxil ol →": ["Open Basketball →", "Перейти в баскетбол →"],
+  "Basketbol bölməsinə daxil ol →": ["Open Basketball →", "Перейти в баскетбол →"],
   "Oyunlar · Komandalar · Arenalar": ["Games · Teams · Arenas", "Игры · Команды · Арены"],
   "Padel partnyoru tap, səviyyənə uyğun oyunlara qoşul və öz matçını yarat.": ["Find a padel partner, join games at your level and set up your own match.", "Найди партнёра по паделу, играй на своём уровне и создавай матчи."],
   "Padel bölməsinə daxil ol →": ["Open Padel →", "Перейти в падел →"],
@@ -34,7 +34,7 @@ const DICT: Record<string, [string, string]> = {
   "Bütün məkanlara bax →": ["View all venues →", "Все площадки →"],
   "Oyuna qoşulmaq bu qədər asandır.": ["Joining a game is this easy.", "Присоединиться к игре очень просто."],
   "İdmanı seç": ["Pick a sport", "Выбери спорт"],
-  "Basketball və ya Padel bölməsinə keç.": ["Open Basketball or Padel.", "Открой раздел баскетбола или падела."],
+  "Basketbol və ya Padel bölməsinə keç.": ["Open Basketball or Padel.", "Открой раздел баскетбола или падела."],
   "Məkanı seç": ["Pick a venue", "Выбери площадку"],
   "Elan yaradarkən kataloqdan arena və ya klubu seç.": ["Choose an arena or club from the directory when you post a game.", "При создании объявления выбери арену или клуб из каталога."],
   "Oyuna qoşul": ["Join the game", "Присоединяйся"],
@@ -162,6 +162,17 @@ const DICT: Record<string, [string, string]> = {
   "Məlumatlar Supabase xidmətində (Frankfurt) saxlanılır, sayt Render xidmətində (ABŞ) işləyir. Giriş sessiyası brauzerinizin yaddaşında saxlanılır, dil seçimi isə cookie faylında. Məlumatlarınızı satmırıq.": ["Data is stored with Supabase (Frankfurt) and the site runs on Render (USA). Your login session is kept in your browser and your language choice in a cookie. We do not sell your data.", "Данные хранятся в Supabase (Франкфурт), сайт работает на Render (США). Сессия входа хранится в браузере, выбор языка — в cookie. Мы не продаём ваши данные."],
   "Silmək": ["Deletion", "Удаление"],
   "Profil səhifəsindən hesabınızı silə bilərsiniz. Onunla birlikdə elanlarınız, qoşulmalarınız və mesajlarınız da silinir.": ["You can delete your account on the profile page. Your listings, participation and messages are deleted with it.", "Удалить аккаунт можно в профиле. Вместе с ним удаляются объявления, участие в играх и сообщения."],
+  "Növbəti oyununu": ["Find your", "Найди свою"],
+  "tap.": ["next game.", "игру."],
+  "01 / KOMANDA İDMANI": ["01 / COURT SPORTS", "01 / КОМАНДНЫЙ СПОРТ"],
+  "02 / RAKET İDMANI": ["02 / RACKET SPORTS", "02 / РАКЕТОЧНЫЙ СПОРТ"],
+  "KOMANDA İDMANI": ["COURT SPORTS", "КОМАНДНЫЙ СПОРТ"],
+  "RAKET İDMANI": ["RACKET SPORTS", "РАКЕТОЧНЫЙ СПОРТ"],
+  "MƏKAN KATALOQU": ["VENUE DIRECTORY", "КАТАЛОГ ПЛОЩАДОК"],
+  "SADƏ ADDIMLAR": ["SIMPLE STEPS", "ПРОСТЫЕ ШАГИ"],
+  "OYUNLAR": ["MATCHES", "ИГРЫ"],
+  "tərəfdaş tap.": ["partner.", "по паделу."],
+  "Padel üçün": ["Find your padel", "Найди партнёра"],
 };
 
 export const toLang = (value?: string): Lang => (value === "en" || value === "ru" ? value : "az");

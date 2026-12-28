@@ -9,6 +9,6 @@ export default function Games() {
   const t = getT();
   return <main className="shell">
     <Header />
-    <section className="venues"><div className="eyebrow">MATCHES</div><h2>{t("Oyun elanları")}</h2><GameBoard /></section>
+    <section className="venues"><div className="eyebrow">{t("OYUNLAR")}</div><h2>{t("Oyun elanları")}</h2><GameBoard /></section>
   </main>;
 }

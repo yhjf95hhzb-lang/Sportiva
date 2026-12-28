@@ -150,7 +150,7 @@ export default function GameBoard() {
     {open && user && <div className="account">
       <h3>{t(editing ? "Elanı redaktə et" : "Yeni elan")}</h3>
       <form onSubmit={save}>
-        <select disabled={editing !== ""} value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value, venue: "" })}><option value="basketball">{t("Basketball")}</option><option value="padel">{t("Padel")}</option></select>
+        <select disabled={editing !== ""} value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value, venue: "" })}><option value="basketball">{t("Basketbol")}</option><option value="padel">{t("Padel")}</option></select>
         <select required value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })}><option value="">{t("Məkanı seçin")}</option>{venues.filter((v) => v.sport === form.sport).map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select>
         <label>{t("Tarix və saat (Bakı)")}<input type="datetime-local" required value={form.starts} onChange={(e) => setForm({ ...form, starts: e.target.value })} /></label>
         <label>{t("Səviyyə")}<select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}>{["İstənilən", "Başlanğıc", "Orta", "Güclü"].map((l) => <option key={l} value={l}>{t(l)}</option>)}</select></label>
@@ -165,7 +165,7 @@ export default function GameBoard() {
     <p role="alert" className="eyebrow">{t(message)}</p>
     <h3>{t("Açıq elanlar")}</h3>
     <div className="account filters">
-      <select aria-label={t("İdman növü")} value={filter} onChange={(e) => setFilter(e.target.value)}><option value="">{t("Bütün idmanlar")}</option><option value="basketball">{t("Basketball")}</option><option value="padel">{t("Padel")}</option></select>
+      <select aria-label={t("İdman növü")} value={filter} onChange={(e) => setFilter(e.target.value)}><option value="">{t("Bütün idmanlar")}</option><option value="basketball">{t("Basketbol")}</option><option value="padel">{t("Padel")}</option></select>
       <select aria-label={t("Şəhər")} value={city} onChange={(e) => setCity(e.target.value)}><option value="">{t("Bütün şəhərlər")}</option>{cities.map((c) => <option key={c}>{c}</option>)}</select>
       <input type="date" aria-label={t("Tarix")} value={day} onChange={(e) => setDay(e.target.value)} />
       {user && <button type="button" onClick={() => setOnlyMine(!onlyMine)}>{t(onlyMine ? "Bütün elanlar" : "Mənim elanlarım")}</button>}
@@ -178,7 +178,7 @@ export default function GameBoard() {
       const contact = contacts.find((c) => c.game_id === g.id);
       const names = players.filter((p) => p.game_id === g.id).map((p) => p.name).join(", ");
       return <article className="venue account" key={g.id}>
-        <small>{g.sport === "padel" ? "PADEL" : "BASKETBALL"} · {when(g.starts_at, LOCALES[lang])}</small>
+        <small>{t(g.sport === "padel" ? "Padel" : "Basketbol").toUpperCase()} · {when(g.starts_at, LOCALES[lang])}</small>
         <b>{venue?.name}</b>
         <p>{g.creator_name} · {t("Səviyyə")}: {t(g.level)}</p>
         {g.note && <p>{g.note}</p>}

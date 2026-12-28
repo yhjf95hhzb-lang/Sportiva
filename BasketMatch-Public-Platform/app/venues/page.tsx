@@ -12,6 +12,6 @@ export default async function Venues() {
   const venues = (await getVenues());
   return <main className="shell">
     <Header />
-    <section className="venues"><div className="eyebrow">VENUE DIRECTORY</div><h2>{t("Bütün məkanlar")}</h2><p className="muted">{t("Basketbol və padel məkanları. Siyahı ilkindir, getməzdən əvvəl məkanla dəqiqləşdirin.")}</p><VenueGrid venues={venues} /></section>
+    <section className="venues"><div className="eyebrow">{t("MƏKAN KATALOQU")}</div><h2>{t("Bütün məkanlar")}</h2><p className="muted">{t("Basketbol və padel məkanları. Siyahı ilkindir, getməzdən əvvəl məkanla dəqiqləşdirin.")}</p><VenueGrid venues={venues} /></section>
   </main>;
 }
