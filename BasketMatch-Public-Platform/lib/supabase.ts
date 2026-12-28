@@ -9,4 +9,7 @@ export type Venue = {
   city: string;
   address: string;
   verification: string;
+  hours?: string | null;
+  phone?: string | null;
+  photo_url?: string | null;
 };

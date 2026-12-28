@@ -7,13 +7,13 @@ type Game = { id: string; creator_name: string; sport: string; starts_at: string
 type Report = { game_id: string; reason: string };
 type Feedback = { id: string; email: string; kind: string; message: string; created_at: string };
 
-const EMPTY = { sport: "basketball", name: "", city: "", address: "" };
+const EMPTY = { sport: "basketball", name: "", city: "", address: "", hours: "", phone: "", photo_url: "" };
 
 async function call(path: string, token: string, init: RequestInit = {}) {
   const res = await fetch(SUPABASE_URL + path, {
     ...init,
     cache: "no-store",
-    headers: {
+    headers: init.headers ?? {
       apikey: SUPABASE_KEY,
       "Content-Type": "application/json",
       Prefer: "return=representation",
@@ -94,6 +94,19 @@ export default function Admin() {
     await load(token);
   }
 
+  function uploadPhoto(file: File) {
+    run(async () => {
+      const types: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+      const ext = types[file.type];
+      if (!ext) throw new Error("Yalnız JPG, PNG və ya WEBP şəkli seçin.");
+      if (file.size > 5 * 1024 * 1024) throw new Error("Şəkil 5 MB-dan böyük olmamalıdır.");
+      const name = `${Date.now()}.${ext}`;
+      await call(`/storage/v1/object/venue-photos/${name}`, token, { method: "POST", body: file, headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": file.type } });
+      setForm((current) => ({ ...current, photo_url: `${SUPABASE_URL}/storage/v1/object/public/venue-photos/${name}` }));
+      setMessage("Şəkil yükləndi. İndi “Yadda saxla” və ya “Əlavə et” basın.");
+    });
+  }
+
   function save(e: FormEvent) {
     e.preventDefault();
     run(async () => {
@@ -141,6 +154,10 @@ export default function Admin() {
       <input placeholder="Ad" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
       <input placeholder="Şəhər" required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
       <input placeholder="Ünvan" required value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
+      <input placeholder="İş saatları (məs: 09:00–23:00)" value={form.hours} onChange={(e) => setForm({ ...form, hours: e.target.value })} />
+      <input type="tel" placeholder="Əlaqə nömrəsi" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+      <label>Məkanın şəkli<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(e) => { const file = e.target.files?.[0]; if (file) uploadPhoto(file); e.target.value = ""; }} /></label>
+      {form.photo_url && <img src={form.photo_url} alt="" style={{ maxWidth: "100%", borderRadius: 10 }} />}
       <button className="primary" disabled={busy}>{editing ? "Yadda saxla" : "Əlavə et"}</button>
       {editing && <button type="button" onClick={() => { setEditing(""); setForm(EMPTY); }}>Ləğv et</button>}
     </form>
@@ -163,7 +180,7 @@ export default function Admin() {
     {venues.map((v) => <article key={v.id}>
       <div><b>{v.name}</b><small>{v.sport} · {v.city} · {v.address} · {v.verification === "verified" ? "Təsdiqlənib" : "Təsdiq gözləyir"}</small></div>
       <button disabled={busy} onClick={() => run(() => change("PATCH", `?id=eq.${encodeURIComponent(v.id)}`, { verification: v.verification === "verified" ? "needs_admin_verification" : "verified" }))}>{v.verification === "verified" ? "Təsdiqi ləğv et" : "Təsdiqlə"}</button>
-      <button disabled={busy} onClick={() => { setEditing(v.id); setForm({ sport: v.sport, name: v.name, city: v.city, address: v.address }); window.scrollTo({ top: 0 }); }}>Redaktə</button>
+      <button disabled={busy} onClick={() => { setEditing(v.id); setForm({ sport: v.sport, name: v.name, city: v.city, address: v.address, hours: v.hours ?? "", phone: v.phone ?? "", photo_url: v.photo_url ?? "" }); window.scrollTo({ top: 0 }); }}>Redaktə</button>
       <button disabled={busy} onClick={() => { if (confirm(`"${v.name}" silinsin?`)) run(() => change("DELETE", `?id=eq.${encodeURIComponent(v.id)}`)); }}>Sil</button>
     </article>)}
   </main>;
