@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useLang } from "../components/Lang";
+import { LOCALES } from "../../lib/i18n";
 import { currentUser, readSession, type User } from "../../lib/auth";
 import { SUPABASE_KEY, SUPABASE_URL, type Venue } from "../../lib/supabase";
 
@@ -30,9 +32,10 @@ async function api(path: string, method = "GET", body?: object) {
 }
 
 // Vaxtlar Bakı vaxtı ilə göstərilir və daxil edilir
-const when = (iso: string) => new Date(iso).toLocaleString("az-AZ", { timeZone: "Asia/Baku", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+const when = (iso: string, locale: string) => new Date(iso).toLocaleString(locale, { timeZone: "Asia/Baku", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
 
 export default function GameBoard() {
+  const { t, lang } = useLang();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [venues, setVenues] = useState<Venue[]>([]);
@@ -117,7 +120,7 @@ export default function GameBoard() {
   }
 
   function report(id: string) {
-    const reason = prompt("Şikayətin səbəbini yazın (ən azı 3 simvol):")?.trim();
+    const reason = prompt(t("Şikayətin səbəbini yazın (ən azı 3 simvol):"))?.trim();
     if (!reason) return;
     run(async () => {
       try {
@@ -129,7 +132,7 @@ export default function GameBoard() {
     });
   }
 
-  if (!ready) return <p className="muted">Yüklənir…</p>;
+  if (!ready) return <p className="muted">{t("Yüklənir…")}</p>;
 
   const venueOf = (g: Game) => venues.find((v) => v.id === g.venue_id);
   const cities = Array.from(new Set(venues.map((v) => v.city))).sort();
@@ -142,32 +145,32 @@ export default function GameBoard() {
 
   return <>
     {user
-      ? <p><button type="button" className="primary" onClick={() => { if (open) reset(form.sport); setOpen(!open); }}>{open ? "Formanı bağla" : "+ Elan yarat"}</button></p>
-      : <p className="muted">Elan yaratmaq və qoşulmaq üçün <a className="textLink" href="/login">daxil olun</a>.</p>}
+      ? <p><button type="button" className="primary" onClick={() => { if (open) reset(form.sport); setOpen(!open); }}>{t(open ? "Formanı bağla" : "+ Elan yarat")}</button></p>
+      : <p className="muted">{t("Elan yaratmaq və qoşulmaq üçün")} <a className="textLink" href="/login">{t("daxil olun")}</a>.</p>}
     {open && user && <div className="account">
-      <h3>{editing ? "Elanı redaktə et" : "Yeni elan"}</h3>
+      <h3>{t(editing ? "Elanı redaktə et" : "Yeni elan")}</h3>
       <form onSubmit={save}>
-        <select disabled={editing !== ""} value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value, venue: "" })}><option value="basketball">Basketball</option><option value="padel">Padel</option></select>
-        <select required value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })}><option value="">Məkanı seçin</option>{venues.filter((v) => v.sport === form.sport).map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select>
-        <label>Tarix və saat (Bakı)<input type="datetime-local" required value={form.starts} onChange={(e) => setForm({ ...form, starts: e.target.value })} /></label>
-        <label>Səviyyə<select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}><option>İstənilən</option><option>Başlanğıc</option><option>Orta</option><option>Güclü</option></select></label>
-        <label>Neçə oyunçu lazımdır?<input type="number" min={1} max={20} required value={form.spots} onChange={(e) => setForm({ ...form, spots: e.target.value })} /></label>
-        <input placeholder="Qeyd (istəyə bağlı)" maxLength={300} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
-        <input placeholder="Əlaqə: telefon və ya Telegram" required minLength={3} maxLength={100} value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} />
-        <small>Əlaqə məlumatını yalnız elana qoşulanlar görür.</small>
-        <button className="primary" disabled={busy}>{editing ? "Yadda saxla" : "Elan yerləşdir"}</button>
-        {editing && <button type="button" onClick={() => reset(form.sport)}>Ləğv et</button>}
+        <select disabled={editing !== ""} value={form.sport} onChange={(e) => setForm({ ...form, sport: e.target.value, venue: "" })}><option value="basketball">{t("Basketball")}</option><option value="padel">{t("Padel")}</option></select>
+        <select required value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })}><option value="">{t("Məkanı seçin")}</option>{venues.filter((v) => v.sport === form.sport).map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select>
+        <label>{t("Tarix və saat (Bakı)")}<input type="datetime-local" required value={form.starts} onChange={(e) => setForm({ ...form, starts: e.target.value })} /></label>
+        <label>{t("Səviyyə")}<select value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}>{["İstənilən", "Başlanğıc", "Orta", "Güclü"].map((l) => <option key={l} value={l}>{t(l)}</option>)}</select></label>
+        <label>{t("Neçə oyunçu lazımdır?")}<input type="number" min={1} max={20} required value={form.spots} onChange={(e) => setForm({ ...form, spots: e.target.value })} /></label>
+        <input placeholder={t("Qeyd (istəyə bağlı)")} maxLength={300} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+        <input placeholder={t("Əlaqə: telefon və ya Telegram")} required minLength={3} maxLength={100} value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} />
+        <small>{t("Əlaqə məlumatını yalnız elana qoşulanlar görür.")}</small>
+        <button className="primary" disabled={busy}>{t(editing ? "Yadda saxla" : "Elan yerləşdir")}</button>
+        {editing && <button type="button" onClick={() => reset(form.sport)}>{t("Ləğv et")}</button>}
       </form>
     </div>}
-    <p role="alert" className="eyebrow">{message}</p>
-    <h3>Açıq elanlar</h3>
+    <p role="alert" className="eyebrow">{t(message)}</p>
+    <h3>{t("Açıq elanlar")}</h3>
     <div className="account filters">
-      <select aria-label="İdman növü" value={filter} onChange={(e) => setFilter(e.target.value)}><option value="">Bütün idmanlar</option><option value="basketball">Basketball</option><option value="padel">Padel</option></select>
-      <select aria-label="Şəhər" value={city} onChange={(e) => setCity(e.target.value)}><option value="">Bütün şəhərlər</option>{cities.map((c) => <option key={c}>{c}</option>)}</select>
-      <input type="date" aria-label="Tarix" value={day} onChange={(e) => setDay(e.target.value)} />
-      {user && <button type="button" onClick={() => setOnlyMine(!onlyMine)}>{onlyMine ? "Bütün elanlar" : "Mənim elanlarım"}</button>}
+      <select aria-label={t("İdman növü")} value={filter} onChange={(e) => setFilter(e.target.value)}><option value="">{t("Bütün idmanlar")}</option><option value="basketball">{t("Basketball")}</option><option value="padel">{t("Padel")}</option></select>
+      <select aria-label={t("Şəhər")} value={city} onChange={(e) => setCity(e.target.value)}><option value="">{t("Bütün şəhərlər")}</option>{cities.map((c) => <option key={c}>{c}</option>)}</select>
+      <input type="date" aria-label={t("Tarix")} value={day} onChange={(e) => setDay(e.target.value)} />
+      {user && <button type="button" onClick={() => setOnlyMine(!onlyMine)}>{t(onlyMine ? "Bütün elanlar" : "Mənim elanlarım")}</button>}
     </div>
-    {!shown.length && <p className="muted">Hələ açıq elan yoxdur.</p>}
+    {!shown.length && <p className="muted">{t("Hələ açıq elan yoxdur.")}</p>}
     <div className="venueGrid">{shown.map((g) => {
       const venue = venueOf(g);
       const mine = user?.id === g.creator_id;
@@ -175,20 +178,20 @@ export default function GameBoard() {
       const contact = contacts.find((c) => c.game_id === g.id);
       const names = players.filter((p) => p.game_id === g.id).map((p) => p.name).join(", ");
       return <article className="venue account" key={g.id}>
-        <small>{g.sport === "padel" ? "PADEL" : "BASKETBALL"} · {when(g.starts_at)}</small>
+        <small>{g.sport === "padel" ? "PADEL" : "BASKETBALL"} · {when(g.starts_at, LOCALES[lang])}</small>
         <b>{venue?.name}</b>
-        <p>{g.creator_name} · Səviyyə: {g.level}</p>
+        <p>{g.creator_name} · {t("Səviyyə")}: {t(g.level)}</p>
         {g.note && <p>{g.note}</p>}
-        <span>Qoşulub: {g.joined}/{g.spots}</span>
-        {contact && <p>Əlaqə: {contact.contact}</p>}
-        {mine && names && <p>Oyunçular: {names}</p>}
-        {mine && <button disabled={busy} onClick={() => edit(g, contact?.contact ?? "")}>Redaktə et</button>}
-        {user && !mine && <button disabled={busy} onClick={() => report(g.id)}>Şikayət et</button>}
+        <span>{t("Qoşulub")}: {g.joined}/{g.spots}</span>
+        {contact && <p>{t("Əlaqə")}: {contact.contact}</p>}
+        {mine && names && <p>{t("Oyunçular")}: {names}</p>}
+        {mine && <button disabled={busy} onClick={() => edit(g, contact?.contact ?? "")}>{t("Redaktə et")}</button>}
+        {user && !mine && <button disabled={busy} onClick={() => report(g.id)}>{t("Şikayət et")}</button>}
         {user && (mine
-          ? <button disabled={busy} onClick={() => { if (confirm("Elan silinsin?")) run(async () => { await api(`games?id=eq.${g.id}`, "DELETE"); }); }}>Elanı sil</button>
+          ? <button disabled={busy} onClick={() => { if (confirm(t("Elan silinsin?"))) run(async () => { await api(`games?id=eq.${g.id}`, "DELETE"); }); }}>{t("Elanı sil")}</button>
           : inGame
-            ? <button disabled={busy} onClick={() => run(async () => { await api(`game_players?game_id=eq.${g.id}&user_id=eq.${user.id}`, "DELETE"); })}>Oyundan çıx</button>
-            : <button disabled={busy || g.joined >= g.spots} onClick={() => run(async () => { await api("game_players", "POST", { game_id: g.id }); })}>{g.joined >= g.spots ? "Yer yoxdur" : "Qoşul"}</button>)}
+            ? <button disabled={busy} onClick={() => run(async () => { await api(`game_players?game_id=eq.${g.id}&user_id=eq.${user.id}`, "DELETE"); })}>{t("Oyundan çıx")}</button>
+            : <button disabled={busy || g.joined >= g.spots} onClick={() => run(async () => { await api("game_players", "POST", { game_id: g.id }); })}>{t(g.joined >= g.spots ? "Yer yoxdur" : "Qoşul")}</button>)}
       </article>;
     })}</div>
   </>;

@@ -5,6 +5,7 @@ import { SUPABASE_KEY, SUPABASE_URL, type Venue } from "../../lib/supabase";
 
 type Game = { id: string; creator_name: string; sport: string; starts_at: string; note: string };
 type Report = { game_id: string; reason: string };
+type Feedback = { id: string; email: string; kind: string; message: string; created_at: string };
 
 const EMPTY = { sport: "basketball", name: "", city: "", address: "" };
 
@@ -31,6 +32,7 @@ export default function Admin() {
   const [venues, setVenues] = useState<Venue[]>([]);
   const [games, setGames] = useState<Game[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
+  const [feedback, setFeedback] = useState<Feedback[]>([]);
   const [form, setForm] = useState(EMPTY);
   const [editing, setEditing] = useState("");
   const [message, setMessage] = useState("");
@@ -42,6 +44,7 @@ export default function Admin() {
     setVenues(await call("/rest/v1/venues?select=*&order=sport,created_at,id", t));
     setGames(await call("/rest/v1/games?select=*&order=starts_at.desc&limit=100", t));
     setReports(await call("/rest/v1/reports?select=game_id,reason", t));
+    setFeedback(await call("/rest/v1/feedback?select=*&order=created_at.desc&limit=200", t));
     setToken(t);
   }
 
@@ -112,6 +115,11 @@ export default function Admin() {
     await load(token);
   }
 
+  async function removeFeedback(id: string) {
+    await call(`/rest/v1/feedback?id=eq.${id}`, token, { method: "DELETE" });
+    await load(token);
+  }
+
   if (!token) return <main className="admin">
     <a className="brand" href="/">BASKET<span>MATCH</span></a>
     <h1>Admin girişi</h1>
@@ -146,6 +154,11 @@ export default function Admin() {
         <button disabled={busy} onClick={() => { if (confirm("Elan silinsin?")) run(() => removeGame(g.id)); }}>Elanı sil</button>
       </article>;
     })}
+    <h2>Təklif və şikayətlər ({feedback.length})</h2>
+    {feedback.map((f) => <article key={f.id}>
+      <div><b>{f.kind === "complaint" ? "Şikayət" : "Təklif"} · {f.email}</b><small>{new Date(f.created_at).toLocaleString("az-AZ", { timeZone: "Asia/Baku" })}</small><span>{f.message}</span></div>
+      <button disabled={busy} onClick={() => { if (confirm("Mesaj silinsin?")) run(() => removeFeedback(f.id)); }}>Sil</button>
+    </article>)}
     <h2>Məkanlar ({venues.length})</h2>
     {venues.map((v) => <article key={v.id}>
       <div><b>{v.name}</b><small>{v.sport} · {v.city} · {v.address} · {v.verification === "verified" ? "Təsdiqlənib" : "Təsdiq gözləyir"}</small></div>

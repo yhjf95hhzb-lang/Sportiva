@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useLang } from "../components/Lang";
 import { currentUser, requestReset, saveSession, signIn, signOut, signUp, type User } from "../../lib/auth";
 
 export default function LoginForm() {
+  const { t } = useLang();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [register, setRegister] = useState(false);
@@ -60,26 +62,26 @@ export default function LoginForm() {
     setBusy(false);
   }
 
-  if (!ready) return <p className="muted">Yüklənir…</p>;
+  if (!ready) return <p className="muted">{t("Yüklənir…")}</p>;
 
   if (user) return <div className="account">
-    <h2>Xoş gəldin{user.user_metadata?.name ? `, ${user.user_metadata.name}` : ""}!</h2>
+    <h2>{t("Xoş gəldin")}{user.user_metadata?.name ? `, ${user.user_metadata.name}` : ""}!</h2>
     <p className="muted">{user.email}</p>
-    <p><a className="textLink" href="/profile">Profil</a> · <a className="textLink" href="/games">Elanlar</a></p>
-    <button onClick={async () => { await signOut(); window.location.reload(); }}>Çıxış</button>
+    <p><a className="textLink" href="/profile">{t("Profil")}</a> · <a className="textLink" href="/games">{t("Elanlar")}</a></p>
+    <button onClick={async () => { await signOut(); window.location.reload(); }}>{t("Çıxış")}</button>
   </div>;
 
   return <div className="account">
-    <h2>{register ? "Qeydiyyat" : "Daxil ol"}</h2>
+    <h2>{t(register ? "Qeydiyyat" : "Daxil ol")}</h2>
     <form onSubmit={submit}>
-      {register && <small>Qeydiyyatdan keçməklə <a className="textLink" href="/privacy">məxfilik siyasəti</a> ilə tanış olduğunuzu təsdiqləyirsiniz.</small>}
-      {register && <input placeholder="Adınız" autoComplete="name" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />}
-      <input type="email" placeholder="E-poçt" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input type="password" placeholder="Şifrə (ən azı 8 simvol)" autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 8 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} />
-      <button className="primary" disabled={busy}>{register ? "Qeydiyyatdan keç" : "Daxil ol"}</button>
+      {register && <small>{t("Qeydiyyatdan keçməzdən əvvəl oxuyun:")} <a className="textLink" href="/privacy">{t("məxfilik siyasəti")}</a></small>}
+      {register && <input placeholder={t("Adınız")} autoComplete="name" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />}
+      <input type="email" placeholder={t("E-poçt")} autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input type="password" placeholder={t("Şifrə (ən azı 8 simvol)")} autoComplete={register ? "new-password" : "current-password"} required minLength={register ? 8 : undefined} value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button className="primary" disabled={busy}>{t(register ? "Qeydiyyatdan keç" : "Daxil ol")}</button>
     </form>
-    <p role="alert">{message}</p>
-    {!register && <button type="button" disabled={busy} onClick={forgot}>Şifrəni unutdum</button>}{" "}
-    <button onClick={() => { setRegister(!register); setMessage(""); }}>{register ? "Hesabım var, daxil ol" : "Hesab yarat"}</button>
+    <p role="alert">{t(message)}</p>
+    {!register && <button type="button" disabled={busy} onClick={forgot}>{t("Şifrəni unutdum")}</button>}{" "}
+    <button onClick={() => { setRegister(!register); setMessage(""); }}>{t(register ? "Hesabım var, daxil ol" : "Hesab yarat")}</button>
   </div>;
 }

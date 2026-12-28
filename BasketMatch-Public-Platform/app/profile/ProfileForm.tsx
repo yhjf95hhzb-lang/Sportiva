@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useLang } from "../components/Lang";
 import { currentUser, readSession, saveSession, updateUser, type User } from "../../lib/auth";
 import { SUPABASE_KEY, SUPABASE_URL } from "../../lib/supabase";
 
 export default function ProfileForm() {
+  const { t } = useLang();
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [name, setName] = useState("");
@@ -40,7 +42,7 @@ export default function ProfileForm() {
   }
 
   function remove() {
-    if (!confirm("Hesabınız və elanlarınız həmişəlik silinsin?")) return;
+    if (!confirm(t("Hesabınız və elanlarınız həmişəlik silinsin?"))) return;
     run(async () => {
       await currentUser();
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/delete_account`, {
@@ -57,22 +59,22 @@ export default function ProfileForm() {
     }, "");
   }
 
-  if (!ready) return <p className="muted">Yüklənir…</p>;
-  if (!user) return <p className="muted">Profil üçün <a className="textLink" href="/login">daxil olun</a>.</p>;
+  if (!ready) return <p className="muted">{t("Yüklənir…")}</p>;
+  if (!user) return <p className="muted">{t("Profil üçün")} <a className="textLink" href="/login">{t("daxil olun")}</a>.</p>;
 
   return <div className="account">
     <p className="muted">{user.email}</p>
-    <p role="alert">{message}</p>
+    <p role="alert">{t(message)}</p>
     <form onSubmit={saveName}>
-      <label>Ad<input required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} /></label>
-      <button disabled={busy}>Adı yadda saxla</button>
+      <label>{t("Ad")}<input required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} /></label>
+      <button disabled={busy}>{t("Adı yadda saxla")}</button>
     </form>
-    <h3>Şifrəni dəyiş</h3>
+    <h3>{t("Şifrəni dəyiş")}</h3>
     <form onSubmit={savePassword}>
-      <input type="password" placeholder="Yeni şifrə (ən azı 8 simvol)" autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
-      <button disabled={busy}>Şifrəni dəyiş</button>
+      <input type="password" placeholder={t("Yeni şifrə (ən azı 8 simvol)")} autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button disabled={busy}>{t("Şifrəni dəyiş")}</button>
     </form>
-    <h3>Hesabı sil</h3>
-    <button disabled={busy} onClick={remove}>Hesabımı sil</button>
+    <h3>{t("Hesabı sil")}</h3>
+    <button disabled={busy} onClick={remove}>{t("Hesabımı sil")}</button>
   </div>;
 }
